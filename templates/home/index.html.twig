@@ -1,0 +1,78 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Our Store - Accueil{% endblock %}
+
+{% block body %}
+    {# Hero Section #}
+    <section class="bg-dark text-white py-5">
+        <div class="container text-center">
+            <h1 class="display-4 fw-bold mb-3">Bienvenue sur Our Store</h1>
+            <p class="lead mb-4">Découvrez notre sélection de produits de qualité à des prix abordables.</p>
+            <a href="{{ path('app_browse_categories') }}" class="btn btn-warning btn-lg me-2">
+                Parcourir les catégories
+            </a>
+        </div>
+    </section>
+
+    {# Categories Section #}
+    <section class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-4 fw-bold">Nos Catégories</h2>
+
+            {% if categories is empty %}
+                <div class="text-center text-muted py-5">
+                    <p class="fs-5">Aucune catégorie disponible pour le moment.</p>
+                    <p class="small">Exécutez les fixtures : <code>php bin/console doctrine:fixtures:load</code></p>
+                </div>
+            {% else %}
+                <div class="row g-4">
+                    {% for category in categories %}
+                        <div class="col-sm-6 col-md-4 col-lg-3">
+                            <a href="{{ path('app_products_by_category', {slug: category.slug}) }}" class="text-decoration-none">
+                                <div class="card h-100 shadow-sm border-0 text-center p-3 hover-shadow">
+                                    <div class="card-body">
+                                        <div class="display-4 mb-3">🛍️</div>
+                                        <h5 class="card-title text-dark fw-bold">{{ category.name }}</h5>
+                                        <p class="card-text text-muted small">
+                                            {{ category.products|length }} produit{{ category.products|length != 1 ? 's' : '' }}
+                                        </p>
+                                        <span class="badge bg-warning text-dark">Voir les produits</span>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+    </section>
+
+    {# Features Section #}
+    <section class="bg-light py-5">
+        <div class="container">
+            <div class="row g-4 text-center">
+                <div class="col-md-4">
+                    <div class="p-4">
+                        <div class="display-5 mb-3">🚚</div>
+                        <h5 class="fw-bold">Livraison Gratuite</h5>
+                        <p class="text-muted">Sur toutes les commandes supérieures à 50€</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-4">
+                        <div class="display-5 mb-3">🔒</div>
+                        <h5 class="fw-bold">Paiement Sécurisé</h5>
+                        <p class="text-muted">Vos données sont protégées et sécurisées</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-4">
+                        <div class="display-5 mb-3">↩️</div>
+                        <h5 class="fw-bold">Retours Faciles</h5>
+                        <p class="text-muted">Retour gratuit sous 30 jours</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

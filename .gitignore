@@ -1,0 +1,18 @@
+###> symfony/framework-bundle ###
+/.env.local
+/.env.local.php
+/.env.*.local
+/config/secrets/prod/prod.decrypt.private.php
+/public/bundles/
+/var/
+/vendor/
+###< symfony/framework-bundle ###
+
+###> symfony/web-profiler-bundle ###
+/var/log/
+/var/cache/
+###< symfony/web-profiler-bundle ###
+
+###> doctrine/doctrine-bundle ###
+/var/cache/doctrine/
+###< doctrine/doctrine-bundle ###
